@@ -6,35 +6,35 @@
 
   <!-- ================= RELATIONSHIPS (drawn behind boxes) ================= -->
   <g stroke="#475569" stroke-width="1.6" fill="none">
-    <!-- Machine 1 -- * Tray -->
+    <!-- Machine 1 to * Tray -->
     <line x1="250" y1="140" x2="365" y2="140" />
-    <!-- Product 1 -- * Tray -->
+    <!-- Product 1 to * Tray -->
     <line x1="720" y1="140" x2="605" y2="140" />
-    <!-- Machine 1 -- * Order -->
+    <!-- Machine 1 to * Order -->
     <path d="M 140 232 L 140 315 L 415 315 L 415 340" />
-    <!-- Tray 1 -- * Order -->
+    <!-- Tray 1 to * Order -->
     <line x1="485" y1="226" x2="485" y2="340" />
-    <!-- Product 1 -- * Order -->
+    <!-- Product 1 to * Order -->
     <path d="M 830 226 L 830 280 L 555 280 L 555 340" />
-    <!-- Order 1 -- 0..1 Payment -->
+    <!-- Order 1 to 0..1 Payment -->
     <line x1="620" y1="420" x2="720" y2="420" />
-    <!-- Order 1 -- 0..1 Refund -->
+    <!-- Order 1 to 0..1 Refund -->
     <path d="M 620 495 L 670 495 L 670 615 L 720 615" />
-    <!-- Payment 1 -- 0..1 Refund -->
+    <!-- Payment 1 to 0..1 Refund -->
     <line x1="840" y1="495" x2="840" y2="545" />
-    <!-- Machine 1 -- * Alert -->
+    <!-- Machine 1 to * Alert -->
     <line x1="110" y1="232" x2="110" y2="350" />
-    <!-- Tray 0..1 -- * Alert -->
+    <!-- Tray 0..1 to * Alert -->
     <path d="M 365 200 L 295 200 L 295 405 L 260 405" />
-    <!-- User 1 -- * Alert (resolvedBy) -->
+    <!-- User 1 to * Alert (resolvedBy) -->
     <path d="M 1030 242 L 1030 785 L 140 785 L 140 538" stroke-dasharray="5,4" />
-    <!-- User 1 -- * RestockTicket (createdBy / staffId) -->
+    <!-- User 1 to * RestockTicket (createdBy / staffId) -->
     <path d="M 1000 242 L 1000 760 L 285 760 L 285 725" />
-    <!-- Machine 1 -- * RestockTicket -->
+    <!-- Machine 1 to * RestockTicket -->
     <path d="M 48 232 L 48 645 L 95 645" />
-    <!-- RestockTicket 1 -- 1..* RestockTicketItem -->
+    <!-- RestockTicket 1 to 1..* RestockTicketItem -->
     <line x1="335" y1="650" x2="425" y2="650" />
-    <!-- Tray 1 -- * RestockTicketItem -->
+    <!-- Tray 1 to * RestockTicketItem -->
     <path d="M 390 226 L 390 568 L 525 568 L 525 590" stroke-dasharray="5,4" />
   </g>
 
