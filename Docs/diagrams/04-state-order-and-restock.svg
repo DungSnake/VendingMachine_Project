@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" style="font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;">
+  <defs>
+    <marker id="stArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+    </marker>
+    <marker id="stRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+    </marker>
+    <marker id="stGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="760" fill="#ffffff" />
+  <text x="560" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">
+    State Machine Diagram — Vòng Đời Đơn Hàng (Order) &amp; Phiếu Tiếp Hàng (RestockTicket)
+  </text>
+
+  <!-- ==================== PART 1: ORDER STATE MACHINE ==================== -->
+  <rect x="28" y="54" width="1064" height="445" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6" />
+  <text x="48" y="80" font-size="14" font-weight="700" fill="#1e293b">1. Vòng đời Đơn hàng (Order — 8 trạng thái, BR-05 → BR-10)</text>
+
+  <!-- Initial state -->
+  <circle cx="68" cy="230" r="10" fill="#0f172a" />
+  <line x1="78" y1="230" x2="124" y2="230" stroke="#334155" stroke-width="1.6" marker-end="url(#stArr)" />
+  <text x="100" y="218" text-anchor="middle" font-size="11" fill="#475569">tạo đơn</text>
+
+  <!-- PENDING_PAYMENT -->
+  <rect x="128" y="202" width="175" height="56" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <text x="215" y="226" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">PENDING_PAYMENT</text>
+  <text x="215" y="244" text-anchor="middle" font-size="11" fill="#475569">Chờ thanh toán (120s)</text>
+
+  <!-- -> EXPIRED (top) -->
+  <path d="M 215 202 L 215 138" fill="none" stroke="#d97706" stroke-width="1.6" marker-end="url(#stArr)" />
+  <text x="225" y="174" font-size="11" font-weight="600" fill="#b45309">quá 120s (BR-05)</text>
+  <rect x="148" y="96" width="134" height="40" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" />
+  <text x="215" y="121" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">EXPIRED</text>
+  <line x1="282" y1="116" x2="328" y2="116" stroke="#334155" stroke-width="1.4" marker-end="url(#stArr)" />
+  <circle cx="342" cy="116" r="10" fill="none" stroke="#0f172a" stroke-width="2" />
+  <circle cx="342" cy="116" r="6" fill="#0f172a" />
+
+  <!-- -> PAYMENT_FAILED (bottom) -->
+  <path d="M 215 258 L 215 358" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#stRed)" />
+  <text x="224" y="310" font-size="11" font-weight="600" fill="#dc2626">FAILED hoặc sai tiền</text>
+  <text x="224" y="325" font-size="11" fill="#b91c1c">(BR-06)</text>
+  <rect x="135" y="362" width="160" height="42" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8" />
+  <text x="215" y="388" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">PAYMENT_FAILED</text>
+  <line x1="295" y1="383" x2="338" y2="383" stroke="#334155" stroke-width="1.4" marker-end="url(#stArr)" />
+  <circle cx="352" cy="383" r="10" fill="none" stroke="#0f172a" stroke-width="2" />
+  <circle cx="352" cy="383" r="6" fill="#0f172a" />
+
+  <!-- -> PAID -->
+  <line x1="303" y1="230" x2="424" y2="230" stroke="#059669" stroke-width="1.8" marker-end="url(#stGreen)" />
+  <text x="364" y="218" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">SUCCESS &amp;</text>
+  <text x="364" y="245" text-anchor="middle" font-size="11" fill="#047857">đúng số tiền</text>
+
+  <!-- PAID -->
+  <rect x="428" y="202" width="128" height="56" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+  <text x="492" y="226" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0369a1">PAID</text>
+  <text x="492" y="244" text-anchor="middle" font-size="11" fill="#475569">Chờ ACK (60s)</text>
+
+  <!-- -> DISPENSING -->
+  <line x1="556" y1="230" x2="668" y2="230" stroke="#059669" stroke-width="1.8" marker-end="url(#stGreen)" />
+  <text x="612" y="218" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">dispense/started</text>
+  <text x="612" y="245" text-anchor="middle" font-size="11" fill="#475569">(trong 60s)</text>
+
+  <!-- DISPENSING -->
+  <rect x="672" y="202" width="150" height="56" rx="10" fill="#cffafe" stroke="#0891b2" stroke-width="2" />
+  <text x="747" y="226" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0e7490">DISPENSING</text>
+  <text x="747" y="244" text-anchor="middle" font-size="11" fill="#475569">Đang nhả (30s)</text>
+
+  <!-- -> COMPLETED -->
+  <line x1="822" y1="230" x2="914" y2="230" stroke="#059669" stroke-width="1.8" marker-end="url(#stGreen)" />
+  <text x="868" y="217" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">result = OK</text>
+  <text x="868" y="245" text-anchor="middle" font-size="11" fill="#047857">trừ kho −1</text>
+
+  <rect x="918" y="206" width="124" height="48" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="980" y="235" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">COMPLETED</text>
+  <line x1="980" y1="206" x2="980" y2="148" stroke="#334155" stroke-width="1.5" marker-end="url(#stArr)" />
+  <circle cx="980" cy="134" r="10" fill="none" stroke="#0f172a" stroke-width="2" />
+  <circle cx="980" cy="134" r="6" fill="#0f172a" />
+
+  <!-- PAID -> DISPENSE_FAILED (60s timeout) -->
+  <path d="M 492 258 L 492 385 L 598 385" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#stRed)" />
+  <text x="546" y="340" text-anchor="middle" font-size="11" font-weight="600" fill="#dc2626">quá 60s không ACK</text>
+  <text x="546" y="355" text-anchor="middle" font-size="11" fill="#b91c1c">(DEVICE_NO_ACK, BR-07)</text>
+
+  <!-- DISPENSING -> DISPENSE_FAILED (JAMMED / 30s timeout) -->
+  <path d="M 747 258 L 747 358" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#stRed)" />
+  <text x="756" y="308" font-size="11" font-weight="600" fill="#dc2626">JAMMED (BR-10) hoặc</text>
+  <text x="756" y="324" font-size="11" fill="#b91c1c">quá 30s (DISPENSE_TIMEOUT, BR-08)</text>
+
+  <!-- DISPENSE_FAILED -->
+  <rect x="602" y="362" width="174" height="46" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+  <text x="689" y="390" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">DISPENSE_FAILED</text>
+
+  <!-- -> REFUNDED -->
+  <line x1="776" y1="385" x2="904" y2="385" stroke="#d97706" stroke-width="1.8" marker-end="url(#stArr)" />
+  <text x="840" y="374" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">tự động hoàn tiền</text>
+  <text x="840" y="401" text-anchor="middle" font-size="11" fill="#92400e">(UC12 — refunds=COMPLETED)</text>
+
+  <rect x="908" y="362" width="124" height="46" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+  <text x="970" y="390" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2410c">REFUNDED</text>
+  <line x1="1032" y1="385" x2="1058" y2="385" stroke="#334155" stroke-width="1.4" marker-end="url(#stArr)" />
+  <circle cx="1072" cy="385" r="10" fill="none" stroke="#0f172a" stroke-width="2" />
+  <circle cx="1072" cy="385" r="6" fill="#0f172a" />
+
+  <!-- ==================== PART 2: RESTOCK TICKET STATE MACHINE ==================== -->
+  <rect x="28" y="518" width="1064" height="220" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6" />
+  <text x="48" y="544" font-size="14" font-weight="700" fill="#1e293b">2. Vòng đời Phiếu tiếp hàng (RestockTicket — 4 trạng thái, BR-13 → BR-14)</text>
+
+  <!-- Start -->
+  <circle cx="72" cy="614" r="10" fill="#0f172a" />
+  <line x1="82" y1="614" x2="176" y2="614" stroke="#334155" stroke-width="1.6" marker-end="url(#stArr)" />
+  <text x="129" y="603" text-anchor="middle" font-size="11" fill="#475569">Admin tạo phiếu</text>
+
+  <!-- OPEN -->
+  <rect x="180" y="590" width="130" height="48" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <text x="245" y="619" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">OPEN</text>
+
+  <!-- OPEN -> IN_PROGRESS -->
+  <line x1="310" y1="614" x2="476" y2="614" stroke="#059669" stroke-width="1.8" marker-end="url(#stGreen)" />
+  <text x="393" y="603" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">Nhân viên nhận phiếu</text>
+  <text x="393" y="629" text-anchor="middle" font-size="11" fill="#475569">POST /start</text>
+
+  <!-- IN_PROGRESS -->
+  <rect x="480" y="590" width="150" height="48" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+  <text x="555" y="619" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1">IN_PROGRESS</text>
+
+  <!-- IN_PROGRESS -> DONE -->
+  <line x1="630" y1="614" x2="826" y2="614" stroke="#059669" stroke-width="1.8" marker-end="url(#stGreen)" />
+  <text x="728" y="602" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">Xác nhận châm hàng (POST /confirm)</text>
+  <text x="728" y="629" text-anchor="middle" font-size="11" fill="#047857">Cộng kho + đóng cảnh báo (BR-14)</text>
+
+  <!-- DONE -->
+  <rect x="830" y="590" width="130" height="48" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="895" y="619" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">DONE</text>
+  <line x1="960" y1="614" x2="1014" y2="614" stroke="#334155" stroke-width="1.5" marker-end="url(#stArr)" />
+  <circle cx="1028" cy="614" r="10" fill="none" stroke="#0f172a" stroke-width="2" />
+  <circle cx="1028" cy="614" r="6" fill="#0f172a" />
+
+  <!-- OPEN / IN_PROGRESS -> CANCELLED -->
+  <path d="M 245 638 L 245 696 L 476 696" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#stRed)" />
+  <text x="355" y="688" text-anchor="middle" font-size="11" font-weight="600" fill="#dc2626">Admin hủy (POST /cancel)</text>
+
+  <line x1="555" y1="638" x2="555" y2="670" stroke="#dc2626" stroke-width="1.6" marker-end="url(#stRed)" />
+  <text x="635" y="662" text-anchor="middle" font-size="11" font-weight="600" fill="#dc2626">Admin hủy (POST /cancel)</text>
+
+  <rect x="480" y="674" width="150" height="44" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+  <text x="555" y="701" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">CANCELLED</text>
+  <line x1="630" y1="696" x2="684" y2="696" stroke="#334155" stroke-width="1.5" marker-end="url(#stArr)" />
+  <circle cx="698" cy="696" r="10" fill="none" stroke="#0f172a" stroke-width="2" />
+  <circle cx="698" cy="696" r="6" fill="#0f172a" />
+</svg>

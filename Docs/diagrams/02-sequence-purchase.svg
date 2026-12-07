@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 860" style="font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1140" height="860" fill="#ffffff" />
+  <text x="570" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">
+    Sequence Diagram — Luồng Mua Hàng, Thanh Toán, Nhả Hàng &amp; Hoàn Tiền (UC09, UC10, UC12)
+  </text>
+
+  <!-- Lifelines headers -->
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="40" y="54" width="140" height="42" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+    <text x="110" y="80" fill="#1e3a8a">Khách hàng</text>
+
+    <rect x="275" y="54" width="170" height="42" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
+    <text x="360" y="73" fill="#065f46">DeviceSimulator</text>
+    <text x="360" y="89" font-size="11" font-weight="500" fill="#047857">(MQTT ClientId=M01)</text>
+
+    <rect x="545" y="54" width="150" height="42" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.8" />
+    <text x="620" y="73" fill="#0f172a">Mosquitto</text>
+    <text x="620" y="89" font-size="11" font-weight="500" fill="#475569">(MQTT Broker)</text>
+
+    <rect x="775" y="54" width="150" height="42" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+    <text x="850" y="73" fill="#92400e">Server</text>
+    <text x="850" y="89" font-size="11" font-weight="500" fill="#b45309">(OrderService)</text>
+
+    <rect x="980" y="54" width="130" height="42" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8" />
+    <text x="1045" y="80" fill="#991b1b">MySQL DB</text>
+  </g>
+
+  <!-- Vertical lifeline dashed lines -->
+  <g stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6,5">
+    <line x1="110" y1="96" x2="110" y2="835" />
+    <line x1="360" y1="96" x2="360" y2="835" />
+    <line x1="620" y1="96" x2="620" y2="835" />
+    <line x1="850" y1="96" x2="850" y2="835" />
+    <line x1="1045" y1="96" x2="1045" y2="835" />
+  </g>
+
+  <!-- Step 1: Select tray & Create Order -->
+  <g font-size="12" fill="#0f172a">
+    <line x1="110" y1="132" x2="352" y2="132" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr)" />
+    <text x="231" y="125" text-anchor="middle">1. Chọn khay A1</text>
+
+    <line x1="360" y1="164" x2="612" y2="164" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)" />
+    <text x="486" y="157" text-anchor="middle" fill="#1d4ed8">2. order/create (requestId, M01, A1)</text>
+
+    <line x1="620" y1="184" x2="842" y2="184" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)" />
+    <text x="731" y="177" text-anchor="middle" fill="#1d4ed8">chuyển tiếp</text>
+
+    <line x1="850" y1="212" x2="1037" y2="212" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr)" />
+    <text x="944" y="205" text-anchor="middle">3. FOR UPDATE khay, tạo Order</text>
+    <text x="944" y="226" text-anchor="middle" font-size="11" fill="#475569">(PENDING_PAYMENT, +120s) + Payment</text>
+
+    <line x1="850" y1="252" x2="368" y2="252" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arrBlue)" />
+    <text x="609" y="245" text-anchor="middle" fill="#1d4ed8">4. order/status (PENDING_PAYMENT, qrContent, expiresAt) + trays</text>
+
+    <line x1="360" y1="280" x2="118" y2="280" stroke="#1e293b" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr)" />
+    <text x="239" y="273" text-anchor="middle">5. Hiện mã QR + đếm ngược 120s</text>
+  </g>
+
+  <!-- Step 2: Payment -->
+  <g font-size="12" fill="#0f172a">
+    <line x1="110" y1="316" x2="352" y2="316" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr)" />
+    <text x="231" y="309" text-anchor="middle">6. Thanh toán QR (nút giả lập)</text>
+
+    <line x1="360" y1="346" x2="842" y2="346" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)" />
+    <text x="601" y="339" text-anchor="middle" fill="#1d4ed8">7. payment/callback (requestId, orderId, transactionCode, amount, SUCCESS)</text>
+
+    <line x1="850" y1="374" x2="1037" y2="374" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr)" />
+    <text x="944" y="367" text-anchor="middle">8. Payment=SUCCESS, Order=PAID</text>
+
+    <line x1="850" y1="406" x2="368" y2="406" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arrBlue)" />
+    <text x="609" y="399" text-anchor="middle" fill="#1d4ed8">9. order/status (PAID) → dispense/command (orderId, A1)</text>
+  </g>
+
+  <!-- Step 3: Dispense Started -->
+  <g font-size="12" fill="#0f172a">
+    <line x1="360" y1="444" x2="842" y2="444" stroke="#059669" stroke-width="1.6" marker-end="url(#arrGreen)" />
+    <text x="601" y="437" text-anchor="middle" fill="#047857">10. dispense/started (requestId, orderId) [trong 60s — BR-07]</text>
+
+    <line x1="850" y1="472" x2="1037" y2="472" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr)" />
+    <text x="944" y="465" text-anchor="middle">11. Order=DISPENSING</text>
+
+    <line x1="850" y1="498" x2="368" y2="498" stroke="#059669" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arrGreen)" />
+    <text x="609" y="491" text-anchor="middle" fill="#047857">12. order/status (DISPENSING)</text>
+  </g>
+
+  <!-- ALT FRAME: Dispense OK vs JAMMED -->
+  <rect x="65" y="520" width="1030" height="298" rx="6" fill="none" stroke="#334155" stroke-width="1.8" />
+  <polygon points="65,520 145,520 145,540 132,548 65,548" fill="#e2e8f0" stroke="#334155" stroke-width="1.4" />
+  <text x="100" y="538" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">alt</text>
+  <text x="160" y="538" font-size="12" font-weight="700" fill="#059669">[Nhả hàng thành công — result = OK (BR-09, BR-11)]</text>
+
+  <!-- Branch 1: OK -->
+  <g font-size="12">
+    <line x1="360" y1="572" x2="842" y2="572" stroke="#059669" stroke-width="1.6" marker-end="url(#arrGreen)" />
+    <text x="601" y="565" text-anchor="middle" fill="#047857">13a. dispense/result (requestId, orderId, A1, OK) [trong 30s — BR-08]</text>
+
+    <line x1="850" y1="600" x2="1037" y2="600" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr)" />
+    <text x="944" y="593" text-anchor="middle">14a. Order=COMPLETED, qty - 1</text>
+    <text x="944" y="613" text-anchor="middle" font-size="11" fill="#475569">+ tạo Alert LOW/OUT_OF_STOCK nếu cần</text>
+
+    <line x1="850" y1="636" x2="368" y2="636" stroke="#059669" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arrGreen)" />
+    <text x="609" y="629" text-anchor="middle" fill="#047857">15a. order/status (COMPLETED) + trays (tồn kho mới)</text>
+
+    <line x1="360" y1="660" x2="118" y2="660" stroke="#1e293b" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr)" />
+    <text x="239" y="653" text-anchor="middle">16a. Thông báo mời lấy nước</text>
+  </g>
+
+  <!-- Divider between alt branches -->
+  <line x1="65" y1="678" x2="1095" y2="678" stroke="#64748b" stroke-width="1.4" stroke-dasharray="7,5" />
+  <text x="85" y="698" font-size="12" font-weight="700" fill="#dc2626">[Kẹt hàng — result = JAMMED (BR-10, UC12 Hoàn tiền)]</text>
+
+  <!-- Branch 2: JAMMED -->
+  <g font-size="12">
+    <line x1="360" y1="724" x2="842" y2="724" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arrRed)" />
+    <text x="601" y="717" text-anchor="middle" fill="#b91c1c">13b. dispense/result (requestId, orderId, A1, JAMMED)</text>
+
+    <line x1="850" y1="752" x2="1037" y2="752" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr)" />
+    <text x="944" y="745" text-anchor="middle">14b. DISPENSE_FAILED → tạo Alert JAMMED</text>
+    <text x="944" y="765" text-anchor="middle" font-size="11" fill="#b91c1c">+ tạo Refund(COMPLETED) → Order=REFUNDED</text>
+
+    <line x1="850" y1="788" x2="368" y2="788" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arrRed)" />
+    <text x="609" y="781" text-anchor="middle" fill="#b91c1c">15b. order/status (DISPENSE_FAILED) → order/status (REFUNDED, JAMMED) + trays</text>
+
+    <line x1="360" y1="810" x2="118" y2="810" stroke="#1e293b" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr)" />
+    <text x="239" y="803" text-anchor="middle">16b. Thông báo lỗi &amp; đã hoàn tiền</text>
+  </g>
+</svg>
