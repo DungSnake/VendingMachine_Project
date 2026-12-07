@@ -35,7 +35,7 @@ Server/Infrastructure/: DB, JWT, IClock, lỗi
 
 Server/Database/: schema.sql, seed.sql
 
-Server/appsettings.Local.example.json: File mẫu cấu hình cho Server, nằm trong 
+Server/appsettings.Local.example.json: File mẫu cấu hình cho Server
 
 DeviceSimulator/: WinForms mô phỏng máy bán nước
 
@@ -67,7 +67,7 @@ Tài liệu, kiểm thử, ghép nối: (điền tên)
 Tài liệu dự án
 Đọc theo thứ tự trước khi code:
 
-Docs/01-pham-vi-va-luat-nghiep-vu.md: Luật của dự án. Gồm phạm vi, actor, use case, luật nghiệp vụ (BR-01 → BR-21), vòng đời đơn, quy ước, công nghệ. File này thắng khi mâu thuẫn với các file khác.
+Docs/01-pham-vi-va-luat-nghiep-vu.docx: Luật của dự án. Gồm phạm vi, actor, use case, luật nghiệp vụ (BR-01 → BR-21), vòng đời đơn, quy ước, công nghệ. File này thắng khi mâu thuẫn với các file khác.
 
 Docs/API.md: Hợp đồng giao tiếp. Gồm topic MQTT (Device ↔ Server) và endpoint REST (App ↔ Server), payload, mã lỗi.
 
@@ -177,7 +177,7 @@ staff2 / Staff@123: Nhân viên tiếp hàng
 Chỉ dùng để demo. Không có chức năng quản lý tài khoản trên App.
 
 5. Quy ước quan trọng
-Khi tài liệu mâu thuẫn: 01-pham-vi-va-luat-nghiep-vu.md thắng. Sửa file kia cho khớp.
+Khi tài liệu mâu thuẫn: 01-pham-vi-va-luat-nghiep-vu.docx thắng. Sửa file kia cho khớp.
 
 Khi phát hiện tài liệu thiếu: dừng, hỏi nhóm, bổ sung tài liệu trước khi code.
 
