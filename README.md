@@ -75,6 +75,10 @@ Docs/02-quy-uoc-ky-thuat.md: Quy ước code. Gồm kiến trúc, chống tranh 
 
 Docs/DB_sql.xlsx: Bảng thiết kế DB dạng bảng cho người đọc.
 
+Docs/diagrams/: Bộ sơ đồ UML (Use Case, Sequence, Activity, State, Class).
+
+Docs/03-bang-test-case.md: Bảng test case kiểm thử hệ thống (mốc M4).
+
 Server/Database/schema.sql và seed.sql: Script chạy DB.
 
 4. Cài đặt môi trường
