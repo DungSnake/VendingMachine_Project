@@ -218,7 +218,7 @@ Port 5000 hoặc 1883 bị chiếm: đổi trong file cấu hình, không cần 
 - Chuỗi kết nối MySQL phải có GuidFormat=None;, nếu không tạo đơn bị lỗi đọc cột request_id.
 Giờ lệch 7 tiếng: phải gọi RemoveTypeMap cho DateTimeOffset trước AddTypeHandler.
 MQTT Explorer: bỏ #, thêm vending/# (tài khoản server); device phải đặt Client ID đúng mã máy và QoS 1.
-Server mặc định chạy cổng 5100 (đổi trong launchSettings.json nếu muốn 5000).
+Server mặc định chạy cổng 5000 (đã cấu hình trong Properties/launchSettings.json).
 Mosquitto đã chạy sẵn như dịch vụ Windows: net stop mosquitto trước, chạy bằng đường dẫn đầy đủ.
 
 8. Các bước pull request

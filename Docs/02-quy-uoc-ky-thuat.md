@@ -157,12 +157,12 @@ json
 App quản lý
 json
 { "Api": { "BaseUrl": "http://localhost:5000/api" } }.
-Thêm GuidFormat=None; vào chuỗi kết nối mẫu; cổng Server 5100.
+Thêm GuidFormat=None; vào chuỗi kết nối mẫu; cổng Server 5000.
 
 Các bản NuGet đã chốt: MQTTnet và MQTTnet.Extensions.ManagedClient 4.3.1.873, Serilog.AspNetCore 8.0.3, MySqlConnector bản stable (không dùng bản beta).
 
 8. Thứ tự làm và ghép nối (Device & AdminApp, Server đã có)
-Hai người làm độc lập theo tốc độ riêng trên nhánh riêng (feature/device, feature/admin-app), mở pull request vào main và kéo main về nhánh mình thường xuyên. Phần Server đã hoàn thiện trên cổng 5100, nên cả hai có thể kết nối thẳng vào Server thật ngay từ đầu (hoặc tự test độc lập bằng MQTT Explorer / FakeApiClient khi chưa bật Server).
+Hai người làm độc lập theo tốc độ riêng trên nhánh riêng (feature/device, feature/admin-app), mở pull request vào main và kéo main về nhánh mình thường xuyên. Phần Server đã hoàn thiện trên cổng 5000, nên cả hai có thể kết nối thẳng vào Server thật ngay từ đầu (hoặc tự test độc lập bằng MQTT Explorer / FakeApiClient khi chưa bật Server).
 
 Phần 1: Người làm Device (kiêm phụ trách phần báo cáo: sơ đồ, bảng test case song song suốt dự án)
 M0 — Nền tảng:
