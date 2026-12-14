@@ -128,10 +128,10 @@ public sealed class RestockView : UserControl, IRefreshableView
         _lblDetailTitle.Font = new Font("Segoe UI", 10f, FontStyle.Bold);
         _lblDetailTitle.Text = "Chi tiết phiếu: (chọn một phiếu bên trái)";
 
-        var actionBar = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 40 };
-        _btnStart = UiHelpers.CreateButton("Nhận phiếu (Start)", Color.FromArgb(14, 116, 144), 145);
-        _btnConfirm = UiHelpers.CreateButton("Xác nhận đã châm", Color.FromArgb(22, 163, 74), 145);
-        _btnCancel = UiHelpers.CreateButton("Hủy phiếu", Color.FromArgb(220, 38, 38), 100);
+        var actionBar = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 40, WrapContents = false };
+        _btnStart = UiHelpers.CreateButton("Nhận phiếu", Color.FromArgb(14, 116, 144), 98);
+        _btnConfirm = UiHelpers.CreateButton("Xác nhận châm", Color.FromArgb(22, 163, 74), 122);
+        _btnCancel = UiHelpers.CreateButton("Hủy phiếu", Color.FromArgb(220, 38, 38), 86);
         _btnCancel.Visible = _isAdmin;
 
         _btnStart.Click += async (_, _) => await StartTicketAsync();
