@@ -118,6 +118,7 @@ public sealed class MainForm : Form
         _lblSectionTitle.TextAlign = ContentAlignment.MiddleLeft;
         _lblSectionTitle.Font = new Font("Segoe UI", 13f, FontStyle.Bold);
         _lblSectionTitle.ForeColor = Color.FromArgb(15, 23, 42);
+        _lblSectionTitle.UseMnemonic = false;
 
         var lblUser = new Label
         {
@@ -154,6 +155,7 @@ public sealed class MainForm : Form
             ForeColor = Color.FromArgb(226, 232, 240),
             Font = new Font("Segoe UI", 10f, FontStyle.Regular),
             Cursor = Cursors.Hand,
+            UseMnemonic = false,
             Margin = new Padding(0, 2, 0, 4)
         };
         btn.FlatAppearance.BorderSize = 0;

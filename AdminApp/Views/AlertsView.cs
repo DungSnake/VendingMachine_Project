@@ -33,27 +33,27 @@ public sealed class AlertsView : UserControl, IRefreshableView
         var toolbar = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 46, WrapContents = false };
 
         _cboResolved.DropDownStyle = ComboBoxStyle.DropDownList;
-        _cboResolved.Width = 130;
+        _cboResolved.Width = 110;
         _cboResolved.Items.AddRange(new object[] { "Chưa xử lý", "Đã xử lý", "Tất cả" });
         _cboResolved.SelectedIndex = 0;
         _cboResolved.SelectedIndexChanged += async (_, _) => await LoadAlertsAsync();
 
         _cboType.DropDownStyle = ComboBoxStyle.DropDownList;
-        _cboType.Width = 155;
+        _cboType.Width = 135;
         _cboType.Items.AddRange(new object[] { "Tất cả loại", "LOW_STOCK", "OUT_OF_STOCK", "JAMMED", "MACHINE_OFFLINE" });
         _cboType.SelectedIndex = 0;
         _cboType.SelectedIndexChanged += async (_, _) => await LoadAlertsAsync();
 
         _cboMachine.DropDownStyle = ComboBoxStyle.DropDownList;
-        _cboMachine.Width = 150;
+        _cboMachine.Width = 120;
         _cboMachine.Items.Add(new MachineOpt(null, "Tất cả máy"));
         _cboMachine.SelectedIndex = 0;
         _cboMachine.SelectedIndexChanged += async (_, _) => await LoadAlertsAsync();
 
-        _btnResolve = UiHelpers.CreateButton("Đánh dấu đã xử lý", Color.FromArgb(22, 163, 74), 150);
+        _btnResolve = UiHelpers.CreateButton("Đánh dấu đã xử lý", Color.FromArgb(22, 163, 74), 140);
         _btnResolve.Click += async (_, _) => await ResolveSelectedAsync();
 
-        var btnRefresh = UiHelpers.CreateButton("Làm mới", Color.FromArgb(71, 85, 105), 90);
+        var btnRefresh = UiHelpers.CreateButton("Làm mới", Color.FromArgb(71, 85, 105), 80);
         btnRefresh.Click += async (_, _) => await LoadAlertsAsync();
 
         _chkAutoRefresh.Text = "Tự làm mới (10s)";

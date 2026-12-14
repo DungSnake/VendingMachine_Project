@@ -184,7 +184,7 @@ public sealed class MainForm : Form
         {
             Text = "Màn hình giao dịch",
             Dock = DockStyle.Top,
-            Height = 340,
+            Height = 356,
             Font = new Font("Segoe UI", 9.5f, FontStyle.Bold),
             BackColor = Color.White,
             Padding = new Padding(10)
@@ -198,13 +198,13 @@ public sealed class MainForm : Form
         _lblOrderBanner.BackColor = Color.FromArgb(37, 99, 235);
 
         _lblOrderDetail.Dock = DockStyle.Top;
-        _lblOrderDetail.Height = 48;
+        _lblOrderDetail.Height = 46;
         _lblOrderDetail.TextAlign = ContentAlignment.MiddleCenter;
         _lblOrderDetail.Font = new Font("Segoe UI", 9f, FontStyle.Regular);
         _lblOrderDetail.ForeColor = Color.FromArgb(30, 41, 59);
 
         _picQr.Dock = DockStyle.Top;
-        _picQr.Height = 148;
+        _picQr.Height = 140;
         _picQr.SizeMode = PictureBoxSizeMode.Zoom;
         _picQr.BackColor = Color.White;
 
@@ -228,7 +228,7 @@ public sealed class MainForm : Form
 
         _btnResetOrder.Text = "Xong / Chọn món khác";
         _btnResetOrder.Dock = DockStyle.Bottom;
-        _btnResetOrder.Height = 30;
+        _btnResetOrder.Height = 32;
         _btnResetOrder.FlatStyle = FlatStyle.Flat;
         _btnResetOrder.BackColor = Color.FromArgb(226, 232, 240);
         _btnResetOrder.ForeColor = Color.FromArgb(15, 23, 42);
@@ -670,6 +670,7 @@ public sealed class MainForm : Form
         _lblOrderDetail.Text = detail;
         ClearQr();
         _lblCountdown.Text = "";
+        _dispenseBar.Visible = false;
         _btnResetOrder.Visible = true;
 
         UpdateScenarioButtons();

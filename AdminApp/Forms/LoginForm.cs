@@ -18,7 +18,7 @@ public sealed class LoginForm : Form
         _api = api;
 
         Text = "Đăng nhập — Quản lý Máy Bán Nước";
-        Size = new Size(420, 310);
+        Size = new Size(440, 320);
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
         MinimizeBox = false;
@@ -29,13 +29,13 @@ public sealed class LoginForm : Form
         var lblTitle = new Label
         {
             Text = "HỆ THỐNG QUẢN LÝ MÁY BÁN NƯỚC",
-            Font = new Font("Segoe UI", 12f, FontStyle.Bold),
+            Font = new Font("Segoe UI", 11f, FontStyle.Bold),
             ForeColor = Color.FromArgb(15, 23, 42),
             AutoSize = false,
-            Width = 370,
+            Width = 400,
             Height = 32,
             TextAlign = ContentAlignment.MiddleCenter,
-            Location = new Point(16, 18)
+            Location = new Point(12, 18)
         };
 
         var lblUrl = new Label
@@ -44,10 +44,10 @@ public sealed class LoginForm : Form
             Font = new Font("Segoe UI", 8.5f),
             ForeColor = Color.FromArgb(100, 116, 139),
             AutoSize = false,
-            Width = 370,
+            Width = 400,
             Height = 20,
             TextAlign = ContentAlignment.MiddleCenter,
-            Location = new Point(16, 48)
+            Location = new Point(12, 48)
         };
 
         var lblUser = new Label { Text = "Tên đăng nhập:", Location = new Point(32, 82), AutoSize = true };
